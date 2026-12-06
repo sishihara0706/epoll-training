@@ -1,0 +1,14 @@
+name: C Build and Test
+description: Build and test a C application
+
+runs:
+  using: composite
+  steps:
+    - name: Build
+      shell: bash
+      run: make
+
+    - name: Test
+      shell: bash
+      run: make test
+
