@@ -1,14 +1,30 @@
 name: C Build and Test
 description: Build and test a C application
 
+inputs:
+  targets:
+    description: Make targets
+    required: false
+    default: ''
+  working-directory:
+    description: Build directory
+    required: false
+    default: '.'
+
 runs:
   using: composite
   steps:
     - name: Build
       shell: bash
-      run: make
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        MAKE_TARGETS: ${{ inputs.targets }}
+      run: |
+        read -r -a targets <<< "$MAKE_TARGETS"
+        make "${targets[@]}"
 
-    - name: Test
+    - name: Check build output
       shell: bash
-      run: make test
+      working-directory: ${{ inputs.working-directory }}
+      run: ls -lh build/
 

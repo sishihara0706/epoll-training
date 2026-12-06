@@ -1,0 +1,22 @@
+name: Run Server Test
+description: Execute a Python server test
+
+inputs:
+  test-script:
+    description: Python test script
+    required: true
+
+  server-bin:
+    description: Server executable
+    required: false
+    default: ./build/server
+
+runs:
+  using: composite
+  steps:
+    - name: Run test
+      shell: bash
+      env:
+        TEST_SCRIPT: ${{ inputs.test-script }}
+        SERVER_BIN: ${{ inputs.server-bin }}
+      run: bash tests/run_test.sh "$TEST_SCRIPT"
